@@ -1,0 +1,31 @@
+# Ahmad Dhafin Al Farisy
+
+> Personal portfolio of Ahmad Dhafin Al Farisy — Information Systems undergraduate at Universitas Airlangga (GPA 3.63/4.00), Duta FST UNAIR 2026, Top 5 Duta SDGs UNAIR 2026, and 2x International Robotics Gold Medalist.
+
+## Profile
+- Location: Surabaya, East Java, Indonesia
+- University: Universitas Airlangga (B.Sc. Information Systems, 2024–Present, GPA 3.63/4.00)
+- Email: ahmdhafin@gmail.com
+- Website: https://dhafin-dev.github.io/
+- GitHub: https://github.com/Dhafin-dev
+- LinkedIn: https://www.linkedin.com/in/ahmdhafin/
+- Instagram: https://instagram.com/ahmdhafin
+
+## Featured Projects
+- [LaundryLog](https://dhafin-dev.github.io/work/laundrylog/): QR-first multi-tenant Laundry OS built with Next.js 15, TypeScript 5.7, Prisma ORM, Supabase PostgreSQL, and Tailwind CSS v4. Live: https://laundrylog-app.vercel.app/
+- [RTConnect](https://dhafin-dev.github.io/work/rtconnect/): Civic services mobile app with TanyaRT RAG AI assistant, 6-digit PIN digital signature (15-min lockout after 5 fails), and QR-verified PDF letters (Flutter, Python Flask, Supabase, Docker).
+- [SkillBridge Rework](https://dhafin-dev.github.io/work/skillbridge/): Academic & UMKM collaboration platform using HTML5/CSS3/ES6+, Python FastAPI, Supabase PostgreSQL 15, and Google Gemini AI.
+- [MERI Robot](https://dhafin-dev.github.io/work/meri-robot/): Autonomous medical carrier robot preventing infectious disease spread. Gold Medal, ISIF 2024 (IYSA, Bali).
+- [ATP Biawak UGV](https://dhafin-dev.github.io/work/atp-biawak/): Portable tactical unmanned ground vehicle with computer vision & IoT. Gold Medal, I2ASPO 2024 (IYSA, Surabaya).
+
+## Honors & Benchmarks
+- Gold Medal — ISIF 2024 (Bali, IYSA)
+- Gold Medal — I2ASPO 2024 (Surabaya, IYSA)
+- Duta FST UNAIR 2026 & Top 5 Duta SDGs UNAIR 2026
+- EF SET English: C2 Proficient (84/100)
+- UKBI 2024–2026: 703 ("Very Excellent", Reading 755)
+- ELPT 2024–2026: 557
+
+## Key Pages
+- [Home](https://dhafin-dev.github.io/)
+- [About & Credentials](https://dhafin-dev.github.io/about/)

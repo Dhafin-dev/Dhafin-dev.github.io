@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, ExternalLink, Github, Trophy } from "lucide-react";
 import { PROJECTS } from "@/data/portfolio";
 import { ProjectMiniPreview } from "@/components/ProjectMiniPreview";
+import { JsonLd } from "@/components/JsonLd";
 
 export function generateStaticParams() {
   return PROJECTS.map((p) => ({ slug: p.slug }));
@@ -19,8 +20,29 @@ export async function generateMetadata({
   const project = PROJECTS.find((p) => p.slug === slug);
   if (!project) return { title: "Project Not Found" };
   return {
-    title: `${project.title} — Case Study · Ahmad Dhafin Al Farisy`,
+    title: `${project.title} — Case Study`,
     description: project.summary,
+    alternates: { canonical: `/work/${project.slug}/` },
+    openGraph: {
+      type: "article",
+      title: `${project.title} — Case Study · Ahmad Dhafin Al Farisy`,
+      description: project.summary,
+      url: `https://dhafin-dev.github.io/work/${project.slug}/`,
+      images: [
+        {
+          url: "/og-image.png",
+          width: 1200,
+          height: 630,
+          alt: `${project.title} case study by Ahmad Dhafin Al Farisy`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.title} — Case Study · Ahmad Dhafin Al Farisy`,
+      description: project.summary,
+      images: ["/og-image.png"],
+    },
   };
 }
 
@@ -36,8 +58,24 @@ export default async function CaseStudyPage({
   const project = PROJECTS[index];
   const nextProject = PROJECTS[(index + 1) % PROJECTS.length];
 
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://dhafin-dev.github.io/" },
+      { "@type": "ListItem", position: 2, name: "Work", item: "https://dhafin-dev.github.io/#work" },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: project.title,
+        item: `https://dhafin-dev.github.io/work/${project.slug}/`,
+      },
+    ],
+  };
+
   return (
     <article className="bg-canvas pb-12">
+      <JsonLd data={breadcrumbJsonLd} />
       {/* Top Hero Band */}
       <section
         style={{ backgroundColor: project.accentBg }}

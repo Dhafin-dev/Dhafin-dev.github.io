@@ -3,15 +3,44 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowLeft, ArrowUpRight, Award, GraduationCap, MapPin, Trophy } from "lucide-react";
 import { COMMUNITY_NOTE, CREDENTIALS, LEADERSHIP_ITEMS, PROFILE } from "@/data/portfolio";
+import { JsonLd } from "@/components/JsonLd";
+
+const ABOUT_DESCRIPTION =
+  "About Ahmad Dhafin Al Farisy: UNAIR Information Systems (GPA 3.63), Duta FST & Top 5 Duta SDGs 2026, EF SET C2 (84/100), UKBI 703 & ELPT 557.";
 
 export const metadata: Metadata = {
-  title: `About — ${PROFILE.name}`,
-  description: PROFILE.bioExtended,
+  title: "About",
+  description: ABOUT_DESCRIPTION,
+  alternates: { canonical: "/about/" },
+  openGraph: {
+    title: `About — ${PROFILE.name}`,
+    description: ABOUT_DESCRIPTION,
+    url: "https://dhafin-dev.github.io/about/",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: `About ${PROFILE.name}` }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `About — ${PROFILE.name}`,
+    description: ABOUT_DESCRIPTION,
+    images: ["/og-image.png"],
+  },
+};
+
+const aboutJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "@id": "https://dhafin-dev.github.io/about/#aboutpage",
+  url: "https://dhafin-dev.github.io/about/",
+  name: `About — ${PROFILE.name}`,
+  description: ABOUT_DESCRIPTION,
+  isPartOf: { "@id": "https://dhafin-dev.github.io/#website" },
+  about: { "@id": "https://dhafin-dev.github.io/#person" },
 };
 
 export default function AboutPage() {
   return (
     <div className="bg-canvas pb-10">
+      <JsonLd data={aboutJsonLd} />
       {/* Intro Hero */}
       <section className="border-b border-hairline bg-daylight-grid py-14 sm:py-20">
         <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
