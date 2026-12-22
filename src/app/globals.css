@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+:root {
+  /* Daylight Editorial Bento — Warm & Bright Palette */
+  --bg-canvas: #FAF7F2;
+  --bg-subtle: #F3EFE8;
+  --bg-surface: #FFFFFF;
+  --bg-ink: #141413;
+  --bg-ink-soft: #262523;
+
+  --text-primary: #141413;
+  --text-muted: #5C5A55;
+  --text-inverse: #FAF7F2;
+
+  --border-hairline: #E7E0D5;
+  --border-strong: #D4CAB9;
+
+  /* Vibrant Editorial Accents */
+  --accent-cobalt: #1D4ED8;
+  --accent-cobalt-soft: #DBEAFE;
+  --accent-vermilion: #FF5A26;
+  --accent-vermilion-soft: #FFEDD5;
+  --accent-butter: #FFD447;
+  --accent-butter-soft: #FEF3C7;
+  --accent-pistachio: #B8F28B;
+  --accent-pistachio-soft: #DCFCE7;
+  --accent-forest: #166534;
+  --accent-lavender: #DDD6FE;
+  --accent-plum: #5B21B6;
+  --accent-sky: #BAE6FD;
+  --status-live: #16A34A;
+}
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-subtle: var(--bg-subtle);
+  --color-surface: var(--bg-surface);
+  --color-ink: var(--bg-ink);
+  --color-ink-soft: var(--bg-ink-soft);
+  --color-muted: var(--text-muted);
+  --color-hairline: var(--border-hairline);
+  --color-cobalt: var(--accent-cobalt);
+  --color-cobalt-soft: var(--accent-cobalt-soft);
+  --color-vermilion: var(--accent-vermilion);
+  --color-vermilion-soft: var(--accent-vermilion-soft);
+  --color-butter: var(--accent-butter);
+  --color-butter-soft: var(--accent-butter-soft);
+  --color-pistachio: var(--accent-pistachio);
+  --color-pistachio-soft: var(--accent-pistachio-soft);
+  --color-forest: var(--accent-forest);
+  --color-lavender: var(--accent-lavender);
+  --color-plum: var(--accent-plum);
+  --color-sky: var(--accent-sky);
+  --color-live: var(--status-live);
+
+  --font-display: var(--font-bricolage-grotesque), "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), "Instrument Serif", ui-serif, Georgia, serif;
+  --font-sans: var(--font-dm-sans), "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Editorial dot-grid subtle background utility */
+.bg-daylight-grid {
+  background-image: radial-gradient(rgba(20, 20, 19, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Focus rings */
+:focus-visible {
+  outline: 2px solid var(--accent-cobalt);
+  outline-offset: 2px;
+}
+
+/* Explicit reduced-motion preference override */
+html[data-motion="reduced"] {
+  scroll-behavior: auto;
+}
+
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Subtle custom selection */
+::selection {
+  background-color: var(--accent-butter);
+  color: var(--text-primary);
+}
