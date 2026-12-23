@@ -2,23 +2,22 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
 import { ArrowDownRight, ArrowRight, Layers, Sparkles, Trophy, Leaf } from "lucide-react";
 import { FIELD_CARDS, PROFILE } from "@/data/portfolio";
-import { usePortfolioUI } from "./MotionProvider";
 
 const CARD_ICONS = [Sparkles, Trophy, Leaf];
+const CARD_TRANSFORMS = [
+  "translate3d(0px, 0px, 0) rotate(-2.5deg) scale(1)",
+  "translate3d(22px, 18px, 0) rotate(3.5deg) scale(0.95)",
+  "translate3d(44px, 36px, 0) rotate(8deg) scale(0.9)",
+];
 
 export function HeroSection() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const { isReduced } = usePortfolioUI();
 
   const handleShuffle = () => {
     setActiveIndex((prev) => (prev + 1) % FIELD_CARDS.length);
   };
-
-  // Order cards so activeIndex is front-most
-  const orderedCards = FIELD_CARDS.map((_, i) => FIELD_CARDS[(activeIndex + i) % FIELD_CARDS.length]);
 
   return (
     <section className="relative overflow-hidden border-b border-hairline bg-canvas bg-daylight-grid">
@@ -126,88 +125,65 @@ export function HeroSection() {
                 tabIndex={0}
                 aria-label="Shuffle highlight cards"
               >
-                <AnimatePresence initial={false} mode="popLayout">
-                  {orderedCards
-                    .slice()
-                    .reverse()
-                    .map((card, revIdx) => {
-                      const depth = orderedCards.length - 1 - revIdx;
-                      const isFront = depth === 0;
-                      const cardIdx = FIELD_CARDS.findIndex((c) => c.id === card.id);
-                      const Icon = CARD_ICONS[cardIdx] || Sparkles;
+                {FIELD_CARDS.map((card, cardIdx) => {
+                  const depth = (cardIdx - activeIndex + FIELD_CARDS.length) % FIELD_CARDS.length;
+                  const isFront = depth === 0;
+                  const Icon = CARD_ICONS[cardIdx] || Sparkles;
 
-                      return (
-                        <motion.div
-                          key={card.id}
-                          layout={!isReduced}
-                          initial={
-                            isReduced
-                              ? { opacity: 1 }
-                              : { scale: 0.92, y: 26, rotate: 4, opacity: 0 }
-                          }
-                          animate={{
-                            scale: 1 - depth * 0.05,
-                            y: depth * 18,
-                            x: depth * 22,
-                            rotate: depth === 0 ? -2.5 : depth === 1 ? 3.5 : 8,
-                            opacity: 1 - depth * 0.1,
-                            zIndex: 10 - depth,
-                          }}
-                          exit={
-                            isReduced
-                              ? { opacity: 0 }
-                              : { x: 180, rotate: 12, opacity: 0, transition: { duration: 0.24 } }
-                          }
-                          transition={{ type: "spring", stiffness: 280, damping: 24 }}
-                          style={{ backgroundColor: card.bg }}
-                          className={`absolute inset-x-0 top-0 flex h-[285px] flex-col justify-between rounded-[2rem] border border-ink/15 p-6 text-ink shadow-[0_18px_36px_rgba(20,20,19,0.12)] sm:h-[300px] sm:p-7 ${
-                            isFront ? "ring-1 ring-ink/5" : ""
-                          }`}
+                  return (
+                    <div
+                      key={card.id}
+                      style={{
+                        backgroundColor: card.bg,
+                        transform: CARD_TRANSFORMS[depth],
+                        opacity: 1 - depth * 0.1,
+                        zIndex: 10 - depth,
+                      }}
+                      className={`absolute inset-x-0 top-0 flex h-[285px] flex-col justify-between rounded-[2rem] border border-ink/15 p-6 text-ink shadow-[0_18px_36px_rgba(20,20,19,0.12)] transition-[transform,opacity] duration-300 ease-out sm:h-[300px] sm:p-7 ${
+                        isFront ? "ring-1 ring-ink/5" : ""
+                      }`}
+                    >
+                      <div className="flex items-start justify-between gap-3">
+                        <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-ink/70">
+                          {card.eyebrow}
+                        </span>
+                        <span
+                          style={{ color: card.accent }}
+                          className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-white/65"
                         >
-                          <div className="flex items-start justify-between gap-3">
-                            <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-ink/70">
-                              {card.eyebrow}
-                            </span>
-                            <span
-                              style={{ color: card.accent }}
-                              className="inline-flex h-10 w-10 items-center justify-center rounded-2xl bg-white/65"
-                            >
-                              <Icon className="h-5 w-5" />
-                            </span>
-                          </div>
+                          <Icon className="h-5 w-5" />
+                        </span>
+                      </div>
 
-                          <div>
-                            <div
-                              style={{ color: card.accent }}
-                              className="inline-block rounded-full bg-white/75 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider"
-                            >
-                              {card.badge}
-                            </div>
-                            <h2 className="mt-3 font-display text-2xl font-extrabold leading-tight tracking-tight text-ink sm:text-[1.8rem]">
-                              {card.title}
-                            </h2>
-                            <p className="mt-2 text-sm leading-relaxed text-ink/75">
-                              {card.subtitle}
-                            </p>
-                          </div>
+                      <div>
+                        <div
+                          style={{ color: card.accent }}
+                          className="inline-block rounded-full bg-white/75 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider"
+                        >
+                          {card.badge}
+                        </div>
+                        <p className="mt-3 font-display text-2xl font-extrabold leading-tight tracking-tight text-ink sm:text-[1.8rem]">
+                          {card.title}
+                        </p>
+                        <p className="mt-2 text-sm leading-relaxed text-ink/75">
+                          {card.subtitle}
+                        </p>
+                      </div>
 
-                          <div className="flex items-end justify-between border-t border-ink/15 pt-4">
-                            <div>
-                              <div className="font-display text-xl font-extrabold leading-none text-ink">
-                                {card.stat}
-                              </div>
-                              <div className="mt-1 font-mono text-[10px] uppercase tracking-wider text-ink/65">
-                                {card.statLabel}
-                              </div>
-                            </div>
-                            <span className="font-mono text-[11px] text-ink/70">
-                              {card.tag}
-                            </span>
+                      <div className="flex items-end justify-between border-t border-ink/15 pt-4">
+                        <div>
+                          <div className="font-display text-xl font-extrabold leading-none text-ink">
+                            {card.stat}
                           </div>
-                        </motion.div>
-                      );
-                    })}
-                </AnimatePresence>
+                          <div className="mt-1 font-mono text-[10px] uppercase tracking-wider text-ink/65">
+                            {card.statLabel}
+                          </div>
+                        </div>
+                        <span className="font-mono text-[11px] text-ink/70">{card.tag}</span>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
 
               {/* Dots indicator */}

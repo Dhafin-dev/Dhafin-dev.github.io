@@ -6,9 +6,8 @@ import { TopMasthead } from "@/components/TopMasthead";
 import { ContactModal } from "@/components/ContactModal";
 import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
-import { PROFILE, PROJECTS } from "@/data/portfolio";
+import { PROFILE, PROJECTS, SITE_URL } from "@/data/portfolio";
 
-const SITE_URL = "https://dhafin-dev.github.io";
 const META_DESCRIPTION =
   "Portfolio of Ahmad Dhafin Al Farisy — Information Systems @ UNAIR, full-stack builder, civic AI developer & 2x international robotics gold medalist.";
 

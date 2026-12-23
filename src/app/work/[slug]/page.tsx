@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowLeft, ArrowRight, ArrowUpRight, CheckCircle2, ExternalLink, Github, Trophy } from "lucide-react";
-import { PROJECTS } from "@/data/portfolio";
+import { PROJECTS, SITE_URL } from "@/data/portfolio";
 import { ProjectMiniPreview } from "@/components/ProjectMiniPreview";
 import { JsonLd } from "@/components/JsonLd";
 
@@ -27,7 +27,7 @@ export async function generateMetadata({
       type: "article",
       title: `${project.title} — Case Study · Ahmad Dhafin Al Farisy`,
       description: project.summary,
-      url: `https://dhafin-dev.github.io/work/${project.slug}/`,
+      url: `${SITE_URL}/work/${project.slug}/`,
       images: [
         {
           url: "/og-image.png",
@@ -62,13 +62,13 @@ export default async function CaseStudyPage({
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: "https://dhafin-dev.github.io/" },
-      { "@type": "ListItem", position: 2, name: "Work", item: "https://dhafin-dev.github.io/#work" },
+      { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+      { "@type": "ListItem", position: 2, name: "Work", item: `${SITE_URL}/#work` },
       {
         "@type": "ListItem",
         position: 3,
         name: project.title,
-        item: `https://dhafin-dev.github.io/work/${project.slug}/`,
+        item: `${SITE_URL}/work/${project.slug}/`,
       },
     ],
   };

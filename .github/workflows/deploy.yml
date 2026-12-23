@@ -33,8 +33,8 @@ jobs:
       - name: Build static export
         run: npm run build
 
-      - name: Ensure Jekyll is disabled
-        run: touch ./out/.nojekyll
+      - name: Validate static output
+        run: npm run check
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

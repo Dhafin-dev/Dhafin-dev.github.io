@@ -1,9 +1,8 @@
 "use client";
 
-import React, { useEffect, useState, Suspense } from "react";
+import React, { useState, Suspense } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { motion } from "framer-motion";
 import { ArrowUpRight, LayoutGrid, List, Sparkles } from "lucide-react";
 import { PROJECTS, type ProjectCategory } from "@/data/portfolio";
 import { ProjectMiniPreview } from "./ProjectMiniPreview";
@@ -18,25 +17,13 @@ function isValidCategory(value: string | null): value is ProjectCategory {
 function WorkSectionInner() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { openContact, isReduced } = usePortfolioUI();
+  const { openContact } = usePortfolioUI();
 
   const urlCat = searchParams.get("category");
-  const [category, setCategory] = useState<ProjectCategory>(() =>
-    isValidCategory(urlCat) ? urlCat : "All"
-  );
+  const category: ProjectCategory = isValidCategory(urlCat) ? urlCat : "All";
   const [viewMode, setViewMode] = useState<"grid" | "index">("grid");
 
-  // Always stay synced with URL query params on mount / back-forward navigation
-  useEffect(() => {
-    if (isValidCategory(urlCat)) {
-      setCategory(urlCat);
-    } else if (urlCat === null) {
-      setCategory("All");
-    }
-  }, [urlCat]);
-
   const handleSelectCategory = (cat: ProjectCategory) => {
-    setCategory(cat);
     const params = new URLSearchParams(searchParams.toString());
     if (cat === "All") {
       params.delete("category");
@@ -116,10 +103,7 @@ function WorkSectionInner() {
                 <span>{cat}</span>
                 <span className="ml-1.5 font-mono text-[11px] opacity-65">{count}</span>
                 {active && (
-                  <motion.span
-                    layoutId={isReduced ? undefined : "work-filter-underline"}
-                    className="absolute inset-x-2 -bottom-[13px] h-[3px] rounded-full bg-cobalt"
-                  />
+                  <span className="absolute inset-x-2 -bottom-[13px] h-[3px] rounded-full bg-cobalt transition-all" />
                 )}
               </button>
             );

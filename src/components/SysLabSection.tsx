@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import {
   CheckCircle2,
   Navigation,
@@ -14,7 +13,6 @@ import {
   ScanLine,
 } from "lucide-react";
 import { MERI_ROUTES, TANYART_QA } from "@/data/portfolio";
-import { usePortfolioUI } from "./MotionProvider";
 
 type LabTab = "qr" | "rag" | "meri";
 
@@ -83,7 +81,6 @@ function DynamicQrSvg({ seed }: { seed: string }) {
 }
 
 export function SysLabSection() {
-  const { isReduced } = usePortfolioUI();
   const [activeTab, setActiveTab] = useState<LabTab>("qr");
 
   // Demo 1: LaundryLog QR receipt
@@ -97,7 +94,8 @@ export function SysLabSection() {
   // Demo 3: MERI Telemetry
   const [routeId, setRouteId] = useState(MERI_ROUTES[0].id);
 
-  const numericWeight = Math.max(0.5, Number.parseFloat(weightKg) || 1);
+  const parsedWeight = Number.parseFloat(weightKg);
+  const numericWeight = Math.max(0.5, Number.isFinite(parsedWeight) ? parsedWeight : 0.5);
   const pricePerKg = serviceTier === "Express" ? 8000 : 6000;
   const totalIdr = Math.round(numericWeight * pricePerKg);
   const formattedTotal = new Intl.NumberFormat("id-ID").format(totalIdr);
@@ -147,16 +145,11 @@ export function SysLabSection() {
 
         {/* Contrast White Interactive Stage */}
         <div className="mt-8 overflow-hidden rounded-[2rem] border border-white/10 bg-surface p-6 text-ink shadow-[0_24px_60px_rgba(0,0,0,0.35)] sm:p-8 lg:p-10">
-          <AnimatePresence mode="wait">
-            {activeTab === "qr" && (
-              <motion.div
-                key="qr"
-                initial={isReduced ? { opacity: 1 } : { opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={isReduced ? { opacity: 0 } : { opacity: 0, y: -8 }}
-                transition={{ duration: 0.22 }}
-                className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12"
-              >
+          {activeTab === "qr" && (
+            <div
+              key="qr"
+              className="animate-fade-rise grid grid-cols-1 items-center gap-8 lg:grid-cols-12"
+            >
                 <div className="lg:col-span-7">
                   <div className="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider text-cobalt">
                     <QrCode className="h-3.5 w-3.5" />
@@ -240,17 +233,13 @@ export function SysLabSection() {
                     </div>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             )}
 
             {activeTab === "rag" && (
-              <motion.div
+              <div
                 key="rag"
-                initial={isReduced ? { opacity: 1 } : { opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={isReduced ? { opacity: 0 } : { opacity: 0, y: -8 }}
-                transition={{ duration: 0.22 }}
-                className="grid grid-cols-1 gap-8 lg:grid-cols-12"
+                className="animate-fade-rise grid grid-cols-1 gap-8 lg:grid-cols-12"
               >
                 <div className="lg:col-span-5">
                   <div className="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider text-plum">
@@ -317,17 +306,13 @@ export function SysLabSection() {
                     </div>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             )}
 
             {activeTab === "meri" && (
-              <motion.div
+              <div
                 key="meri"
-                initial={isReduced ? { opacity: 1 } : { opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={isReduced ? { opacity: 0 } : { opacity: 0, y: -8 }}
-                transition={{ duration: 0.22 }}
-                className="grid grid-cols-1 gap-8 lg:grid-cols-12"
+                className="animate-fade-rise grid grid-cols-1 gap-8 lg:grid-cols-12"
               >
                 <div className="lg:col-span-5">
                   <div className="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-wider text-vermilion">
@@ -432,9 +417,8 @@ export function SysLabSection() {
                     </div>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             )}
-          </AnimatePresence>
         </div>
       </div>
     </section>

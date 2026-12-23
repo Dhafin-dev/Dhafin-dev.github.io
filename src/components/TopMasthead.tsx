@@ -12,7 +12,6 @@ export function TopMasthead() {
   const { openContact } = usePortfolioUI();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const isHome = pathname === "/";
   const isWork = pathname?.startsWith("/work");
   const isAbout = pathname?.startsWith("/about");
 
@@ -94,50 +93,18 @@ export function TopMasthead() {
       {mobileMenuOpen && (
         <div className="border-t border-hairline bg-canvas px-4 py-3 md:hidden">
           <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
-            {isHome ? (
-              <>
-                <a
-                  href="#work"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="rounded-xl px-3 py-2 text-sm font-medium text-ink hover:bg-subtle"
-                >
-                  Work
-                </a>
-                <a
-                  href="#lab"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="rounded-xl px-3 py-2 text-sm font-medium text-ink hover:bg-subtle"
-                >
-                  Lab
-                </a>
-              </>
-            ) : (
-              <>
-                <Link
-                  href="/#work"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="rounded-xl px-3 py-2 text-sm font-medium text-ink hover:bg-subtle"
-                >
-                  Work
-                </Link>
-                <Link
-                  href="/#lab"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="rounded-xl px-3 py-2 text-sm font-medium text-ink hover:bg-subtle"
-                >
-                  Lab
-                </Link>
-              </>
-            )}
-            <Link
-              href="/about/"
-              onClick={() => setMobileMenuOpen(false)}
-              className={`rounded-xl px-3 py-2 text-sm font-medium ${
-                isAbout ? "bg-ink text-canvas" : "text-ink hover:bg-subtle"
-              }`}
-            >
-              About
-            </Link>
+            {navLinks.map((item) => (
+              <Link
+                key={item.label}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className={`rounded-xl px-3 py-2 text-sm font-medium ${
+                  item.active ? "bg-ink text-canvas" : "text-ink hover:bg-subtle"
+                }`}
+              >
+                {item.label}
+              </Link>
+            ))}
             <div className="mt-2 flex items-center gap-2 border-t border-hairline pt-2.5 px-3 text-xs text-muted">
               <span className="h-2 w-2 rounded-full bg-live" />
               <span className="font-mono uppercase tracking-wider">{PROFILE.availability}</span>

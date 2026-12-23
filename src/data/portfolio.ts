@@ -11,7 +11,6 @@ export interface ProjectItem {
   title: string;
   shortTitle: string;
   category: Exclude<ProjectCategory, "All">;
-  tags: string[];
   year: string;
   role: string;
   context: string;
@@ -21,7 +20,6 @@ export interface ProjectItem {
   accentBg: string;
   accentText: string;
   accentBadgeBg: string;
-  accentBorder: string;
   previewType: "laundrylog" | "rtconnect" | "skillbridge" | "meri" | "atp";
   stack: string[];
   links: {
@@ -35,7 +33,6 @@ export interface ProjectItem {
   highlights: string[];
   outcome: string;
   award?: string;
-  span?: "wide" | "normal";
 }
 
 export interface FieldCard {
@@ -79,7 +76,6 @@ export const PROFILE = {
   name: "Ahmad Dhafin Al Farisy",
   shortName: "Dhafin",
   monogram: "AD",
-  role: "Information Systems Undergraduate · Builder & Ambassador",
   tagline: "Full-Stack Systems, Applied AI & Autonomous Robotics",
   location: "Surabaya, East Java, Indonesia",
   university: "Universitas Airlangga",
@@ -98,11 +94,11 @@ export const PROFILE = {
   linkedinHandle: "in/ahmdhafin",
   instagram: "https://instagram.com/ahmdhafin",
   instagramHandle: "@ahmdhafin",
-  bioLead:
-    "I design and ship resilient web platforms, civic AI tools, and award-winning autonomous robots — bridging systems thinking from Universitas Airlangga with hands-on leadership across campus and community.",
   bioExtended:
     "Currently pursuing Information Systems at Universitas Airlangga (GPA 3.63/4.00), I move comfortably between Next.js/PostgreSQL architecture, Flutter + RAG mobile apps, microcontroller robotics, and public representation as Duta FST UNAIR 2026 and Top 5 Duta SDGs UNAIR 2026.",
 };
+
+export const SITE_URL = PROFILE.website.replace(/\/$/, "");
 
 export const FIELD_CARDS: FieldCard[] = [
   {
@@ -150,7 +146,6 @@ export const PROJECTS: ProjectItem[] = [
     title: "LaundryLog",
     shortTitle: "LaundryLog",
     category: "Full-Stack",
-    tags: ["Full-Stack", "SaaS", "QR-First"],
     year: "2025",
     role: "Creator & Full-Stack Engineer",
     context: "Independent Product Build",
@@ -161,7 +156,6 @@ export const PROJECTS: ProjectItem[] = [
     accentBg: "#DBEAFE",
     accentText: "#1D4ED8",
     accentBadgeBg: "#1D4ED8",
-    accentBorder: "#93C5FD",
     previewType: "laundrylog",
     stack: ["Next.js", "TypeScript", "Prisma ORM", "Supabase", "PostgreSQL", "Tailwind CSS"],
     links: {
@@ -192,7 +186,6 @@ export const PROJECTS: ProjectItem[] = [
     ],
     outcome:
       "Shipped as a live, production-ready SaaS foundation demonstrating end-to-end relational modeling, clean responsive UX, and practical local-business digitization.",
-    span: "wide",
   },
   {
     slug: "rtconnect",
@@ -200,7 +193,6 @@ export const PROJECTS: ProjectItem[] = [
     title: "RTConnect",
     shortTitle: "RTConnect",
     category: "AI & Web",
-    tags: ["Mobile", "RAG AI", "Civic Tech"],
     year: "2025",
     role: "Developer · Kelompok 3 PPL UNAIR",
     context: "Software Engineering Project (PPL UNAIR)",
@@ -211,7 +203,6 @@ export const PROJECTS: ProjectItem[] = [
     accentBg: "#DCFCE7",
     accentText: "#166534",
     accentBadgeBg: "#166534",
-    accentBorder: "#86EFAC",
     previewType: "rtconnect",
     stack: ["Flutter", "Dart", "Python", "Flask", "Supabase", "Docker", "RAG AI"],
     links: {
@@ -241,7 +232,6 @@ export const PROJECTS: ProjectItem[] = [
     ],
     outcome:
       "Delivered a complete civic-tech workflow blending applied AI, mobile UX, and security-conscious document signing suitable for real neighborhood governance.",
-    span: "normal",
   },
   {
     slug: "skillbridge",
@@ -249,7 +239,6 @@ export const PROJECTS: ProjectItem[] = [
     title: "SkillBridge Rework",
     shortTitle: "SkillBridge",
     category: "Full-Stack",
-    tags: ["Full-Stack", "AI & Web", "Platform"],
     year: "2025",
     role: "Lead Developer & Architect",
     context: "Academic & UMKM Collaboration Platform",
@@ -260,7 +249,6 @@ export const PROJECTS: ProjectItem[] = [
     accentBg: "#DDD6FE",
     accentText: "#5B21B6",
     accentBadgeBg: "#5B21B6",
-    accentBorder: "#C4B5FD",
     previewType: "skillbridge",
     stack: ["HTML/CSS/JS", "Python", "FastAPI", "Supabase", "PostgreSQL", "Gemini AI"],
     links: {
@@ -290,7 +278,6 @@ export const PROJECTS: ProjectItem[] = [
     ],
     outcome:
       "Produced a scalable rework repository showcasing pragmatic full-stack engineering, AI integration, and clean separation of reference assets from active development.",
-    span: "normal",
   },
   {
     slug: "meri-robot",
@@ -298,7 +285,6 @@ export const PROJECTS: ProjectItem[] = [
     title: "MERI Robot",
     shortTitle: "MERI Robot",
     category: "Robotics & IoT",
-    tags: ["Robotics", "IoT", "Gold Medal"],
     year: "2024",
     role: "Robotics & Firmware Developer",
     context: "ISIF 2024 · IYSA Bali",
@@ -309,7 +295,6 @@ export const PROJECTS: ProjectItem[] = [
     accentBg: "#FEF3C7",
     accentText: "#92400E",
     accentBadgeBg: "#B45309",
-    accentBorder: "#FCD34D",
     previewType: "meri",
     stack: ["C++", "Arduino", "IoT Telemetry", "Autonomous Navigation", "Sensors"],
     links: {},
@@ -338,7 +323,6 @@ export const PROJECTS: ProjectItem[] = [
     outcome:
       "Awarded Gold Medal by IYSA at ISIF 2024, validating the prototype's real-world medical utility, engineering execution, and presentation clarity.",
     award: "Gold Medal · ISIF 2024",
-    span: "normal",
   },
   {
     slug: "atp-biawak",
@@ -346,7 +330,6 @@ export const PROJECTS: ProjectItem[] = [
     title: "ATP Biawak UGV",
     shortTitle: "ATP Biawak",
     category: "Robotics & IoT",
-    tags: ["UGV", "Vision", "Gold Medal"],
     year: "2024",
     role: "Systems & IoT Builder",
     context: "I2ASPO 2024 · IYSA Surabaya",
@@ -357,7 +340,6 @@ export const PROJECTS: ProjectItem[] = [
     accentBg: "#FFEDD5",
     accentText: "#C2410C",
     accentBadgeBg: "#FF5A26",
-    accentBorder: "#FDBA74",
     previewType: "atp",
     stack: ["Computer Vision", "Microcontroller", "IoT", "C++", "Python"],
     links: {},
@@ -386,7 +368,6 @@ export const PROJECTS: ProjectItem[] = [
     outcome:
       "Earned Gold Medal at I2ASPO 2024, establishing a strong track record in applied hardware-software innovation alongside full-stack web engineering.",
     award: "Gold Medal · I2ASPO 2024",
-    span: "normal",
   },
 ];
 

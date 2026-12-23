@@ -1,21 +1,18 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useState, useCallback } from "react";
-import { MotionConfig } from "framer-motion";
 
 export type MotionPreference = "system" | "full" | "reduced";
 
 interface MotionContextValue {
   motionPref: MotionPreference;
   setMotionPref: (pref: MotionPreference) => void;
-  isReduced: boolean;
   contactOpen: boolean;
   openContact: () => void;
   closeContact: () => void;
 }
 
 const MotionContext = createContext<MotionContextValue | null>(null);
-
 const STORAGE_KEY = "dhafin-motion-pref";
 
 export function MotionProvider({ children }: { children: React.ReactNode }) {
@@ -25,7 +22,7 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     try {
-      const saved = window.localStorage.getItem(STORAGE_KEY) as MotionPreference | null;
+      const saved = window.localStorage.getItem(STORAGE_KEY);
       if (saved === "system" || saved === "full" || saved === "reduced") {
         setMotionPrefState(saved);
       }
@@ -63,15 +60,12 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
       value={{
         motionPref,
         setMotionPref,
-        isReduced,
         contactOpen,
         openContact,
         closeContact,
       }}
     >
-      <MotionConfig reducedMotion={motionPref === "full" ? "never" : motionPref === "reduced" ? "always" : "user"}>
-        {children}
-      </MotionConfig>
+      {children}
     </MotionContext.Provider>
   );
 }

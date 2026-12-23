@@ -2,8 +2,9 @@ import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowLeft, ArrowUpRight, Award, GraduationCap, MapPin, Trophy } from "lucide-react";
-import { COMMUNITY_NOTE, CREDENTIALS, LEADERSHIP_ITEMS, PROFILE } from "@/data/portfolio";
+import { COMMUNITY_NOTE, CREDENTIALS, PROFILE, SITE_URL } from "@/data/portfolio";
 import { JsonLd } from "@/components/JsonLd";
+import { LeadershipGrid } from "@/components/LeadershipGrid";
 
 const ABOUT_DESCRIPTION =
   "About Ahmad Dhafin Al Farisy: UNAIR Information Systems (GPA 3.63), Duta FST & Top 5 Duta SDGs 2026, EF SET C2 (84/100), UKBI 703 & ELPT 557.";
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `About — ${PROFILE.name}`,
     description: ABOUT_DESCRIPTION,
-    url: "https://dhafin-dev.github.io/about/",
+    url: `${SITE_URL}/about/`,
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: `About ${PROFILE.name}` }],
   },
   twitter: {
@@ -29,12 +30,12 @@ export const metadata: Metadata = {
 const aboutJsonLd = {
   "@context": "https://schema.org",
   "@type": "AboutPage",
-  "@id": "https://dhafin-dev.github.io/about/#aboutpage",
-  url: "https://dhafin-dev.github.io/about/",
+  "@id": `${SITE_URL}/about/#aboutpage`,
+  url: `${SITE_URL}/about/`,
   name: `About — ${PROFILE.name}`,
   description: ABOUT_DESCRIPTION,
-  isPartOf: { "@id": "https://dhafin-dev.github.io/#website" },
-  about: { "@id": "https://dhafin-dev.github.io/#person" },
+  isPartOf: { "@id": `${SITE_URL}/#website` },
+  about: { "@id": `${SITE_URL}/#person` },
 };
 
 export default function AboutPage() {
@@ -220,29 +221,7 @@ export default function AboutPage() {
           6 active &amp; recent roles
         </h2>
 
-        <div className="mt-7 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {LEADERSHIP_ITEMS.map((item) => (
-            <article
-              key={`${item.role}-${item.org}`}
-              className="rounded-3xl border border-hairline bg-surface p-6"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span
-                  style={{ backgroundColor: item.accentBg, color: item.accentText }}
-                  className="rounded-full px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider"
-                >
-                  {item.badge}
-                </span>
-                <span className="font-mono text-[11px] text-muted">{item.period}</span>
-              </div>
-              <h3 className="mt-4 font-display text-lg font-extrabold leading-snug text-ink">
-                {item.role}
-              </h3>
-              <div className="mt-1 text-xs font-semibold text-cobalt">{item.org}</div>
-              <p className="mt-2.5 text-sm leading-relaxed text-muted">{item.summary}</p>
-            </article>
-          ))}
-        </div>
+        <LeadershipGrid />
 
         <div className="mt-5 rounded-2xl border border-hairline bg-subtle px-5 py-4 text-sm text-muted">
           Also volunteered with <strong className="text-ink">{COMMUNITY_NOTE.org}</strong> ({COMMUNITY_NOTE.period}).
