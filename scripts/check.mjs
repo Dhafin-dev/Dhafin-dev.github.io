@@ -28,11 +28,33 @@ for (const slug of slugs) {
   );
 }
 
-// 3. Verify canonical URLs and valid JSON-LD on key static pages
+// 3. Verify canonical URLs, valid JSON-LD, and social/SEO length limits on static pages
+const decodeHtml = (s) =>
+  s.replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#x27;/g, "'");
+const getMeta = (html, attr, key) => {
+  const m = html.match(new RegExp(`<meta\\s+${attr}="${key}"\\s+content="([^"]*)"`));
+  return m ? decodeHtml(m[1]) : null;
+};
+
 const pages = ["index.html", "about/index.html", ...slugs.map((s) => `work/${s}/index.html`)];
 for (const rel of pages) {
   const html = fs.readFileSync(path.join(outDir, rel), "utf8");
   assert.ok(/<link rel="canonical" href="https:\/\/[^"]+"\/?>/.test(html), `${rel} missing canonical`);
+
+  const titleMatch = html.match(/<title>(.*?)<\/title>/);
+  assert.ok(titleMatch, `${rel} missing <title>`);
+  const pageTitle = decodeHtml(titleMatch[1]);
+  assert.ok(pageTitle.length <= 60, `${rel} <title> too long (${pageTitle.length}): ${pageTitle}`);
+
+  const ogTitle = getMeta(html, "property", "og:title");
+  assert.ok(ogTitle && ogTitle.length <= 60, `${rel} og:title missing/too long (${ogTitle?.length}): ${ogTitle}`);
+
+  const twTitle = getMeta(html, "name", "twitter:title");
+  assert.ok(twTitle && twTitle.length <= 60, `${rel} twitter:title missing/too long (${twTitle?.length}): ${twTitle}`);
+
+  const ogDesc = getMeta(html, "property", "og:description");
+  assert.ok(ogDesc && ogDesc.length <= 125, `${rel} og:description missing/too long (${ogDesc?.length}): ${ogDesc}`);
+
   const ldBlocks = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)];
   assert.ok(ldBlocks.length >= 1, `${rel} missing JSON-LD`);
   for (const [, raw] of ldBlocks) {
@@ -41,4 +63,4 @@ for (const rel of pages) {
   }
 }
 
-console.log(`check OK: ${slugs.length} projects, ${pages.length} pages validated, pricing clamps verified.`);
+console.log(`check OK: ${slugs.length} projects, ${pages.length} pages validated, meta lengths & pricing clamps verified.`);

@@ -7,7 +7,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { LeadershipGrid } from "@/components/LeadershipGrid";
 
 const ABOUT_DESCRIPTION =
-  "About Ahmad Dhafin Al Farisy: UNAIR Information Systems (GPA 3.63), Duta FST & Top 5 Duta SDGs 2026, EF SET C2 (84/100), UKBI 703 & ELPT 557.";
+  "UNAIR Information Systems (GPA 3.63), Duta FST & Top 5 SDGs 2026, EF SET C2 (84/100), UKBI 703 & ELPT 557.";
 
 export const metadata: Metadata = {
   title: "About",

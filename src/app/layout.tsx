@@ -8,8 +8,9 @@ import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
 import { PROFILE, PROJECTS, SITE_URL } from "@/data/portfolio";
 
+const SITE_TITLE = "Ahmad Dhafin Al Farisy | Full-Stack, AI & Robotics";
 const META_DESCRIPTION =
-  "Portfolio of Ahmad Dhafin Al Farisy — Information Systems @ UNAIR, full-stack builder, civic AI developer & 2x international robotics gold medalist.";
+  "Information Systems @ UNAIR. Full-stack web, civic AI & 2x gold-winning robots. Open for 2026 internships.";
 
 const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -49,8 +50,8 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${PROFILE.name} — ${PROFILE.tagline}`,
-    template: `%s · ${PROFILE.name}`,
+    default: SITE_TITLE,
+    template: "%s · Ahmad Dhafin",
   },
   description: META_DESCRIPTION,
   applicationName: "Dhafin.dev",
@@ -98,7 +99,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: `${SITE_URL}/`,
     siteName: `${PROFILE.name} — Portfolio`,
-    title: `${PROFILE.name} — ${PROFILE.tagline}`,
+    title: SITE_TITLE,
     description: META_DESCRIPTION,
     images: [
       {
@@ -111,7 +112,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${PROFILE.name} — ${PROFILE.tagline}`,
+    title: SITE_TITLE,
     description: META_DESCRIPTION,
     images: [
       {
